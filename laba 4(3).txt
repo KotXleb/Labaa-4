@@ -1,0 +1,16 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+int main(void) {
+	setlocale(LC_ALL, "UA");
+	int n;
+	cout << "введіть тризначне число ";
+	cin >> n;
+
+	int ones = n % 10;
+	int tens = (n / 10) % 10;
+	
+	cout << "остання цифра " << ones << endl;
+	cout << "цифра посередені " << tens << endl;
+	return 0;

@@ -1,0 +1,46 @@
+#include <iostream>
+#include <cmath>
+#define _USE_MATH_DEFINES      // Дозволяє використовувати константи з <cmath>, наприклад M_PI
+using namespace std;
+// Функція для обчислення площі (S) та периметра (P) трикутника за двома сторонами і кутом між ними.
+// Повертає 0 — якщо все добре, або код помилки.
+int TriangleALS(double a, double b, double angle, double &S, double &P);
+int main(void)
+{
+    for(int n = 0; n < 3; n++)     // Цикл для обчислення трьох трикутників
+    {
+        double a, b, alpha;
+        double S = 0.0;
+        double P = 0.0;
+        cout << "номер трикутника " << n+1 << ":";
+        cin >> a >> b >> alpha;   // Введення двох сторін і кута в градусах
+        int i = TriangleALS(a, b, alpha, S, P);
+        if(i == 0)                // Якщо помилок нема
+        {
+            cout << " S = " << S << endl;
+            cout << " P = " << P << endl;
+        }
+        else                      // Якщо є помилка, вивести її код
+        {
+            cout << "ошибка " << i << endl;
+        }
+    }
+    return 0;
+}
+int TriangleALS(double a, double b, double angle, double &S, double &P)
+{
+    // Перевірка довжин сторін
+    if(a <= 0.0 || b <= 0.0) return -1;    // Неприпустимі довжини
+    // Перевірка кута
+    if(angle <= 0.0 || angle >= 180.0) return -2; // Неприпустимий кут
+    // Переведення кута з градусів у радіани
+    angle *= (M_PI / 180.0);
+    // Формула косинусів: c² = a² + b² - 2ab cos(γ)
+    double cc = a*a + b*b - 2.0 * a * b * cos(angle);
+    if(cc <= 0.0) return -3;
+    // Площа трикутника S = 1/2 ab sin(γ)
+    S = 0.5 * a * b * sin(angle);
+    // Периметр P = a + b + c
+    P = a + b + sqrt(cc);
+    return 0;
+}
